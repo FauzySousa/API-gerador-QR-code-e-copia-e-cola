@@ -31,3 +31,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Arquivos de propriedades/variáveis locais (caso você crie um .env ou properties de teste)
+.env
+*.local
+
+# Histórico de logs do Spring em produção/testes
+*.log
