@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pix Generator</title>
+    <meta name="description" content="Sistema gerador de cobranças Pix estáticas com Spring Boot e Thymeleaf.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div class="app-shell">
+        <header class="app-header">
+            <a class="brand" th:href="@{/}" href="/">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 48 48" role="img" focusable="false">
+                        <defs>
+                            <linearGradient id="brandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#2563EB"></stop>
+                                <stop offset="100%" stop-color="#22D3EE"></stop>
+                            </linearGradient>
+                        </defs>
+                        <rect x="4" y="4" width="40" height="40" rx="14" fill="url(#brandGradient)"></rect>
+                        <path d="M18.2 16.8h6.2l3.4 4.4-3.4 4.4h-6.2l-3.4-4.4 3.4-4.4Zm5.8 6.2 1.4-1.8-1.4-1.8h-4l-1.4 1.8 1.4 1.8h4Zm2.4 2.8h6.2l3.4 4.4-3.4 4.4h-6.2L23 30.2l3.4-4.4Zm5.8 6.2 1.4-1.8-1.4-1.8h-4l-1.4 1.8 1.4 1.8h4Z" fill="#FFFFFF"></path>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <strong>Pix Generator</strong>
+                    <small>Static Charge Creator</small>
+                </span>
+            </a>
+
+            <a class="docs-link" th:href="@{/swagger-ui/index.html}" href="/swagger-ui/index.html" target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                <span>Ver Documentação da API</span>
+            </a>
+        </header>
+
+        <main class="content-grid">
+            <section class="panel panel-form">
+                <div class="panel-heading">
+                    <span class="eyebrow">Gerador de Cobrança</span>
+                    <h1>Crie cobranças Pix estáticas com uma interface objetiva e elegante.</h1>
+                    <p>Preencha os dados abaixo para gerar o QR Code e o código Copia e Cola em segundos.</p>
+                </div>
+
+                <form class="pix-form" novalidate>
+                    <div class="field-group">
+                        <label for="chavePix">Chave Pix</label>
+                        <div class="input-shell">
+                            <span class="input-icon" aria-hidden="true">
+                                <i class="fa-solid fa-key"></i>
+                            </span>
+                            <input
+                                id="chavePix"
+                                type="text"
+                                inputmode="text"
+                                autocomplete="off"
+                                placeholder="E-mail, telefone, CPF/CNPJ ou chave aleatória">
+                        </div>
+                        <p class="field-hint">Se for telefone, a máscara é aplicada automaticamente no padrão brasileiro.</p>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="tipoChave">Tipo da Chave</label>
+                        <div class="input-shell">
+                            <span class="input-icon" aria-hidden="true">
+                                <i class="fa-solid fa-list"></i>
+                            </span>
+                            <select id="tipoChave" required>
+                                <option value="" disabled selected>Selecione o tipo da chave</option>
+                                <option value="CPF_CNPJ">CPF/CNPJ</option>
+                                <option value="CELULAR">Celular</option>
+                                <option value="EMAIL">E-mail</option>
+                                <option value="ALEATORIA">Chave aleatória</option>
+                            </select>
+                        </div>
+                        <p class="field-hint">Escolher o tipo certo evita erro ao escanear (o formato exigido pelo banco muda conforme o tipo).</p>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="nomeRecebedor">Nome do Recebedor</label>
+                        <div class="input-shell">
+                            <span class="input-icon" aria-hidden="true">
+                                <i class="fa-regular fa-user"></i>
+                            </span>
+                            <input
+                                id="nomeRecebedor"
+                                type="text"
+                                autocomplete="name"
+                                placeholder="Ex.: Fauzy Dev Tecnologia">
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="cidadeRecebedor">Cidade do Recebedor</label>
+                        <div class="input-shell">
+                            <span class="input-icon" aria-hidden="true">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </span>
+                            <input
+                                id="cidadeRecebedor"
+                                type="text"
+                                autocomplete="address-level2"
+                                placeholder="Ex.: São Paulo">
+                        </div>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="valor">Valor do Pix</label>
+                        <div class="input-shell">
+                            <span class="input-icon input-prefix" aria-hidden="true">R$</span>
+                            <input
+                                id="valor"
+                                type="text"
+                                inputmode="numeric"
+                                autocomplete="off"
+                                placeholder="0,00">
+                        </div>
+                        <p class="field-hint">Digite apenas números e o valor será formatado automaticamente.</p>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">
+                        <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                        <span>Gerar Cobrança Pix</span>
+                    </button>
+                </form>
+            </section>
+
+            <aside class="panel panel-result">
+                <div class="result-empty">
+                    <div class="empty-visual" aria-hidden="true">
+                        <i class="fa-solid fa-qrcode"></i>
+                    </div>
+                    <h2>Resultado pronto para exibição</h2>
+                    <p>Após gerar a cobrança, o QR Code, o código Copia e Cola e o resumo dos dados serão exibidos aqui.</p>
+                </div>
+
+                <div class="result-content" style="display: none;">
+                    <div class="panel-heading">
+                        <span class="eyebrow">Cobrança Gerada</span>
+                        <h2>QR Code pronto para pagamento</h2>
+                        <p>Compartilhe o QR Code ou copie o payload Pix para uso em qualquer canal.</p>
+                    </div>
+
+                    <div class="qr-code-card">
+                        <img src="" class="qr-code-img" alt="QR Code Pix gerado">
+                    </div>
+
+                    <div class="expiracao-bar">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        <span>Expira em <strong id="cronometro">05:00</strong></span>
+                    </div>
+
+                    <div class="copy-block">
+                        <label for="copyCodeInput">Código Copia e Cola</label>
+                        <div class="copy-input-group">
+                            <input
+                                id="copyCodeInput"
+                                class="copy-code-input"
+                                type="text"
+                                readonly
+                                value="">
+                            <button id="copyCodeButton" class="btn btn-secondary" type="button">
+                                <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                                <span>Copiar Código</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="result-summary">
+                        <div class="summary-item">
+                            <span>Valor</span>
+                            <strong id="summaryValor">0,00</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Recebedor</span>
+                            <strong id="summaryRecebedor">-</strong>
+                        </div>
+                        <div class="summary-item">
+                            <span>Txid</span>
+                            <strong id="summaryTxid">-</strong>
+                        </div>
+                    </div>
+
+                    <div class="acoes-cobranca">
+                        <button id="btnCancelar" class="btn btn-outline-danger" type="button">
+                            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                            <span>Cancelar</span>
+                        </button>
+                        <button id="btnPago" class="btn btn-secondary is-success" type="button">
+                            <i class="fa-solid fa-check" aria-hidden="true"></i>
+                            <span>Marcar como Pago</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+        </main>
+
+        <footer class="app-footer">
+            <p>Desenvolvido por Fauzy Dev • <span id="currentYear">2026</span></p>
+        </footer>
+    </div>
+
+    <script th:src="@{/js/script.js}"></script>
+</body>
+</html>
